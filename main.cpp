@@ -1,57 +1,63 @@
-#include "student.h"
+#include "Library_Book.h"
+#include "function.h"
+#include <iostream>
 
-int main () {
+int main()
+{
+    const int MAX_BOOKS = 100;
+    LibraryBook library[MAX_BOOKS]; // Static Array of objects
+    int currentBookCount = 0;
+    int choice;
 
-    int choice ; 
+    std::cout << "====================================================\n";
+    std::cout << " WELCOME TO KIGALI INDEPENDENT UNIVERSITY LIBRARY\n";
+    std::cout << "====================================================\n";
 
-    do {
+    do
+    {
+        std::cout << "\n--- LIBRARY SYSTEM MENU ---\n";
+        std::cout << "1. Add New Book\n";
+        std::cout << "2. Display All Books\n";
+        std::cout << "3. Borrow Book\n";
+        std::cout << "4. Return Book\n";
+        std::cout << "5. Search Book by ID\n";
+        std::cout << "6. Display Overdue Books\n";
+        std::cout << "7. Calculate Total Fines\n";
+        std::cout << "8. Exit\n";
+        std::cout << "Enter your choice (1-8): ";
 
-        cout << "\n========== STUDENT MANAGEMENT SYSTEM ==========\n" ;
-        cout << "1. Add Student" << endl ; 
-        cout << "2. Display Students" << endl ; 
-        cout << "3. Search Student" << endl ; 
-        cout << "4. Update Student" << endl ; 
-        cout << "5. Delete Student" << endl ; 
-        cout << "6. Exit" << endl ; 
+        std::cin >> choice;
 
-        cout << "\nEnter your Choice : " ;
-        cin >> choice ; 
-
-        switch (choice) {
-
-            case 1 :
-                addStudent () ; 
-                break ; 
-
-            case 2 :
-                displayStudents () ; 
-                break ; 
-
-            case 3 :
-                searchStudent () ; 
-                break ; 
-
-            case 4 :
-                updateStudent () ; 
-                break ; 
-
-            case 5 :
-                deleteStudent () ; 
-                break ; 
-
-            case 6 :
-                cout << "\033[32m" ;
-                cout << "Program Ended Successfully\n" ;
-                cout << "\033[0m" ;
-                break ; 
-
-            default :
-                cout << "\033[31m" ;
-                cout << "Invalid Choice\n" ;
-                cout << "\033[0m" ;
+        switch (choice)
+        {
+        case 1:
+            addBook(library, currentBookCount, MAX_BOOKS);
+            break;
+        case 2:
+            displayBooks(library, currentBookCount);
+            break;
+        case 3:
+            borrowBookMenu(library, currentBookCount);
+            break;
+        case 4:
+            returnBookMenu(library, currentBookCount);
+            break;
+        case 5:
+            searchBook(library, currentBookCount);
+            break;
+        case 6:
+            displayOverdueBooks(library, currentBookCount);
+            break;
+        case 7:
+            calculateTotalFines(library, currentBookCount);
+            break;
+        case 8:
+            std::cout << "\nExiting the system. Thank you!\n";
+            break;
+        default:
+            std::cout << "\nInvalid input choice! Please enter a number between 1 and 8.\n";
         }
+    } while (choice != 8);
 
-    } while (choice != 6 ) ;
-
-    return 0 ; 
+    return 0;
 }
